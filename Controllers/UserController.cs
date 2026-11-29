@@ -40,7 +40,8 @@ public class UserController : ControllerBase
         return Ok(user.toUserDto());
     }
 
-    [Authorize(Roles = "Customer")]
+    //[Authorize(Roles = "Customer")]
+    [AllowAnonymous]
     [HttpPost()]
     public IActionResult CreateNewUser(CreateUserDto createUserDto , IPasswordHasher<User> passwordHasher)
     {

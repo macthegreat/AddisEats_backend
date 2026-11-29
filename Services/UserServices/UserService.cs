@@ -9,7 +9,7 @@ namespace AddisEats.Api.Services.UserServices;
 public class UserService : IUserService
 {
     private static readonly List<User> _user = SeedData.listOfusers;
-    private static int _next = 1;
+    private static int _next = 3;
 
     public List<User> GetAllUsers()
     {
@@ -30,7 +30,6 @@ public class UserService : IUserService
             Id=_next++,
             FullName = createUserDto.FullName,
             Phone =createUserDto.Phone,
-            
             PasswordHash =createUserDto.Password,
             Role = createUserDto.Role
         };

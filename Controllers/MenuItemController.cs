@@ -3,6 +3,7 @@ using AddisEats.Api.Models;
 using AddisEats.Api.Services.MenuItemServices;
 using System.Runtime.CompilerServices;
 using AddisEats.Api.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
@@ -37,7 +38,7 @@ namespace AddisEats.Api.Controllers;
         }
         return Ok(menuItem);
     }
-
+    [Authorize(policy: "VerifiedCustomer")]
     [HttpPost()]
     public IActionResult CreateRestaurant([FromBody] CreateMenuItemDto createMenuItemDto)
     {

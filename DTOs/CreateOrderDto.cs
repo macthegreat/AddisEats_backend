@@ -6,6 +6,9 @@ public record CreateOrderDto(
     
     [Range(1,int.MaxValue,ErrorMessage ="Restaurant id must be a posetive integer")]
     int RestaurantId,
+    [Required]
+    [Range(3,int.MaxValue ,ErrorMessage ="customer id should be int ")]
+    int CustomerId,
     int menuItemId,
     [Required (ErrorMessage = "Customer name is required.")]
     string CustomerName,

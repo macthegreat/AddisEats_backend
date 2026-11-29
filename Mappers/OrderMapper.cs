@@ -8,6 +8,7 @@ public static class OrderMapper{
     {
         return new OrderDto(
            
+            order.Id,
             order.MenuItemId,
             order.CustomerName,
             order.DeliveryAddress

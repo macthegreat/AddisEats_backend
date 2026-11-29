@@ -21,7 +21,7 @@ public class OrderService : IOrderService
     }
 
     private static readonly List<Order> orderList = SeedData.listOfOrders;
-    private static int _nextId = 1;
+    private static int _nextId = 3;
 
     public List<Order> GetAllOrders(string? OrderLocation , int page  , int pageSize )
     {
@@ -57,6 +57,7 @@ public class OrderService : IOrderService
        {
            Id = _nextId++,
            RestaurantId =createOrderDto.RestaurantId,
+           CustomerId = createOrderDto.CustomerId,
            MenuItemId=createOrderDto.menuItemId,
            CustomerName = createOrderDto.CustomerName,
            DeliveryAddress = createOrderDto.DeliveryAddress,
