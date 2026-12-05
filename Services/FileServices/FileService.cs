@@ -20,7 +20,14 @@ public class FileService : IFileService
 
     public Task<Stream?> OpenAsync(string FileName, CancellationToken ct)
     {
-        return null;
+        var filePath = Path.Combine(_UploadFolder, FileName);
+        if(!File.Exists(filePath))
+        {
+            return Task.FromResult<Stream?>(null);
+        }
+        Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+
+        return Task.FromResult<Stream?>(stream);
     }
 
 }

@@ -15,6 +15,7 @@ using System.Reflection.Metadata;
 using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
+using AddisEats.Api.Services.FileServices;
 
 
 
@@ -86,6 +87,8 @@ builder.Services.AddAuthorization(Options =>
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddSingleton<IPasswordHasher<User> , PasswordHasher<User>>();
 builder.Services.AddSingleton<DemoUserService>();
+builder.Services.AddScoped<IFileService, FileService>();
+
 
 
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>();
