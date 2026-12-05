@@ -1,7 +1,7 @@
 using AddisEats.Api.Services.FileServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
-using addisEats.Api.Models;
+using AddisEats.Api.Models;
 using AddisEats.Api.DTOs;
 
 namespace AddisEats.Api.Controllers;
@@ -18,8 +18,7 @@ public class FileController : ControllerBase
     [HttpPost()]
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(5 * 1024 * 1024)] // Limit file size to 5 MB
-
-    public async Task<IActionResult<UploadFileResponseDto>> UploadFile([FromForm] IFormFile file, CancellationToken ct)
+    public async Task<ActionResult<UploadFileResponseDto>> UploadFile(IFormFile file, CancellationToken ct)
     {
         if (file == null || file.Length == 0)
         {
@@ -30,7 +29,7 @@ public class FileController : ControllerBase
             return BadRequest("File size exceeds the limit of 5 MB.");
         }
         
-       var extension = path.GetExtension(file.FileName).toLowerCase();
+       var extension = Path.GetExtension(file.FileName).ToLower();
         var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
         if (!allowedExtensions.Contains(extension))
         {
@@ -51,7 +50,7 @@ public class FileController : ControllerBase
             ".jpg" or ".jpeg" => header.Take(3).SequenceEqual(new byte[] { 0xFF, 0xD8, 0xFF }),
             ".png" => header.Take(8).SequenceEqual(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }),
             ".gif" => header.Take(6).SequenceEqual(new byte[] { 0x47, 0x49, 0x46, 0x38, 0x39, 0x61 }) ||
-                      header.Take(6).SequenceEqual(new byte[] { 0x47, 0x49, 0x46, 0x38, 0x37, 0x61 }),
+            header.Take(6).SequenceEqual(new byte[] { 0x47, 0x49, 0x46, 0x38, 0x37, 0x61 }),
             _ => false
         };
         
@@ -66,10 +65,10 @@ public class FileController : ControllerBase
 
         var response = new UploadFileResponseDto
         {
-            fileName = storedfileName,
+            FileName = storedfileName
         };
 
-        return createdAtAction(nameof(UploadFile), new { fileName = storedfileName }, response);
+        return CreatedAtAction(nameof(UploadFile), new { fileName = storedfileName }, response);
 }
 
       [HttpGet("{fileName}")]
@@ -98,8 +97,8 @@ public class FileController : ControllerBase
                 _ => "application/octet-stream"
             };
 
-            response.Headers.CacheControl = "public, max-age=604800"; // Cache for 1 week
+            Response.Headers.CacheControl = "public, max-age=604800"; // Cache for 1 week
             return File(stream, contentType, fileName);
-            
+
         }
 }
