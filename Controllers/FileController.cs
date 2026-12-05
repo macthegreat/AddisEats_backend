@@ -98,6 +98,8 @@ public class FileController : ControllerBase
                 _ => "application/octet-stream"
             };
 
+            response.Headers.CacheControl = "public, max-age=604800"; // Cache for 1 week
             return File(stream, contentType, fileName);
+            
         }
 }
