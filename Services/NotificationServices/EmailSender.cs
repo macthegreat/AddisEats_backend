@@ -1,6 +1,6 @@
 using AddisEats.Api.Models.Notifications;
 
-namespace AddisEats.Api.services.NotificationServices;
+namespace AddisEats.Api.Services.NotificationServices;
 
 public class EmailSender : IEmailSender
 {
@@ -24,7 +24,7 @@ public class EmailSender : IEmailSender
 
        var htmlBase64 = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(emailMessage.HtmlBody), Base64FormattingOptions.InsertLineBreaks);
 
-       emailContent = string.Join(newLine,
+       var emailContent = string.Join(newLine,
        
            $"To: {emailMessage.To}",
            $"Subject: {emailMessage.Subject}",

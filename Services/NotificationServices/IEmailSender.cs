@@ -1,6 +1,6 @@
 using AddisEats.Api.Models.Notifications;
 
-namespace AddisEats.Api.services.NotificationServices;
+namespace AddisEats.Api.Services.NotificationServices;
 
 public interface IEmailSender
 {

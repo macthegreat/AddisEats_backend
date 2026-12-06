@@ -5,6 +5,6 @@ public record EmailMessage(
     string To, 
     string Subject, 
     string HtmlBody,
-    string TextBody,
-    bool IsHtml = true
+    string TextBody
+
     );

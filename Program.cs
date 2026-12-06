@@ -17,6 +17,8 @@ using AddisEats.Api.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using AddisEats.Api.Services.FileServices;
 
+using AddisEats.Api.Services.NotificationServices;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -88,6 +90,8 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddSingleton<IPasswordHasher<User> , PasswordHasher<User>>();
 builder.Services.AddSingleton<DemoUserService>();
 builder.Services.AddScoped<IFileService, FileService>();
+builder.Services.AddScoped<OrderConfirmationEmailService>();
+builder.Services.AddScoped<IEmailSender, EmailSender>();
 
 
 
@@ -117,6 +121,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 );
 
 builder.Services.AddScoped<IAuthorizationHandler , OrderOwnerHandler>();
+builder.Services.AddScoped<IEmailSender, EmailSender>();
 
 var app = builder.Build();
 
