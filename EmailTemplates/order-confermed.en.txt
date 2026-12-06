@@ -1,0 +1,14 @@
+order confirmed
+
+Dear {{customerName}},
+
+hank you for your order! We are pleased to inform you that your order has been confirmed and is being processed.
+
+Order Details:
+Order Number: {{orderNumber}}
+Order Date: {{orderDate}}
+Total Amount: {{totalAmount}}
+
+We will notify you once your order is ready for delivery or pickup.
+hank you for choosing our service!
+The AddisEats Team
