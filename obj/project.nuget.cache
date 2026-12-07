@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "bM+HU52sgRk=",
+  "dgSpecHash": "93K8ENCYJn8=",
   "success": true,
   "projectFilePath": "/Users/administrator/Documents/c#_projects/AddisEats.Api/AddisEats.Api.csproj",
   "expectedPackageFiles": [
     "/Users/administrator/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/10.0.0/microsoft.aspnetcore.authentication.jwtbearer.10.0.0.nupkg.sha512",
+    "/Users/administrator/.nuget/packages/microsoft.aspnetcore.signalr/1.2.14/microsoft.aspnetcore.signalr.1.2.14.nupkg.sha512",
     "/Users/administrator/.nuget/packages/microsoft.extensions.apidescription.server/10.0.0/microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
     "/Users/administrator/.nuget/packages/microsoft.identitymodel.abstractions/8.0.1/microsoft.identitymodel.abstractions.8.0.1.nupkg.sha512",
     "/Users/administrator/.nuget/packages/microsoft.identitymodel.jsonwebtokens/8.0.1/microsoft.identitymodel.jsonwebtokens.8.0.1.nupkg.sha512",
@@ -19,5 +20,18 @@
     "/Users/administrator/.nuget/packages/swashbuckle.aspnetcore.swaggerui/11.0.1/swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512",
     "/Users/administrator/.nuget/packages/system.identitymodel.tokens.jwt/8.0.1/system.identitymodel.tokens.jwt.8.0.1.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.AspNetCore.SignalR will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
+      "projectPath": "/Users/administrator/Documents/c#_projects/AddisEats.Api/AddisEats.Api.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/administrator/Documents/c#_projects/AddisEats.Api/AddisEats.Api.csproj",
+      "libraryId": "Microsoft.AspNetCore.SignalR",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

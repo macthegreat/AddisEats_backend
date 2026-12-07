@@ -16,8 +16,10 @@ using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using AddisEats.Api.Services.FileServices;
-
+using AddisEats.Api.Services.HubNotificationServices;
 using AddisEats.Api.Services.NotificationServices;
+using AddisEats.Api.Hubs;
+using Microsoft.AspNetCore.SignalR;
 
 
 
@@ -26,7 +28,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 
-builder.Services.AddControllers();
+builder.Services.AddControllers();  //pending to add swagger for testing the api endpoints
+builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(
     Options =>
@@ -92,6 +95,8 @@ builder.Services.AddSingleton<DemoUserService>();
 builder.Services.AddScoped<IFileService, FileService>();
 builder.Services.AddScoped<OrderConfirmationEmailService>();
 builder.Services.AddScoped<IEmailSender, EmailSender>();
+builder.Services.AddScoped<EmailTemplateRenderer>();
+builder.Services.AddScoped<OrderNotifier>();
 
 
 
@@ -147,8 +152,9 @@ app.UseAuthorization();
 
 app.UseCors("Frontend");
 
-app.MapControllers();
+app.MapHub<OrderHub>("/hubs/orders");
 
+app.MapControllers();
 
 app.Run();
 

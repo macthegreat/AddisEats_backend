@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace AddisEats.Api.Services.NotificationServices;
 
 public class EmailTemplateRenderer
