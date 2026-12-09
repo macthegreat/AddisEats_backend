@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.SignalR;
 using AddisEats.Api.Services.NotificationServices;
 using AddisEats.Api.Hubs;
+using AddisEats.Api.Services.HubNotificationServices;
+using AddisEats.Api.Services.OrderServices;
 
 namespace AddisEats.Api.Services.HubNotificationServices;
 
 
-public class OrderNotifier : IOrderNotifier
+public class OrderNotifier 
 {
     private readonly IHubContext<OrderHub> _hubContext;
 
@@ -30,4 +32,3 @@ public class OrderNotifier : IOrderNotifier
     }   
 }
 
-   

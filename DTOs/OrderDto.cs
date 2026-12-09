@@ -7,5 +7,8 @@ public record OrderDto(
     int Id,
     int MenuItemId,
     string CustomerName,
-    string Orderlocation
+    string Orderlocation,
+    string Status,
+    int Quantity,
+    decimal TotalAmount
 );

@@ -9,6 +9,7 @@ public record CreateOrderDto(
     [Required]
     [Range(3,int.MaxValue ,ErrorMessage ="customer id should be int ")]
     int CustomerId,
+    [Required]
     int menuItemId,
     [Required (ErrorMessage = "Customer name is required.")]
     string CustomerName,
@@ -19,6 +20,7 @@ public record CreateOrderDto(
     string Customerphone,
     [Range(1,50,ErrorMessage = " quantity should be between 1 and 50")]
     int Quantity,
+    string Status,
     decimal TotalAmount
 
 );

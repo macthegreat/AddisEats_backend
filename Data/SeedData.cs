@@ -30,13 +30,16 @@ public class SeedData
 
     public static List<Order> listOfOrders = new List<Order>
     {
-        new Order{Id=1,CustomerId =1, CustomerName="Abbe", DeliveryAddress="Bole gerji", MenuItemId=1, PhoneNumber="0912212121", Quantity=2, RestaurantId=1, TotalAmount=2300m},
-        new Order{Id=2, CustomerId=2, CustomerName ="beza", DeliveryAddress="mebrathayl", MenuItemId =2, PhoneNumber="0923323232", Quantity=2, RestaurantId=2, TotalAmount=1233m}
+        new Order{Id=1,CustomerId =1, CustomerName="Abbe", DeliveryAddress="Bole gerji", MenuItemId=1, PhoneNumber="0912212121", Quantity=2, RestaurantId=1, TotalAmount=2300m, Status="Pending"},
+        new Order{Id=2, CustomerId=2, CustomerName ="beza", DeliveryAddress="mebrathayl", MenuItemId =2, PhoneNumber="0923323232", Quantity=2, RestaurantId=2, TotalAmount=1233m, Status="pending"},
     };
 
     public static List<User> listOfusers = new List<User>
     {
-        
+      new User {FullName="Abebe", Phone="0912345678", PasswordHash="addis@123", Role="Customer", IsVerified=true},
+      new User {FullName="Beza", Phone="0923456789", PasswordHash="addis@456", Role="Customer", IsVerified=true},
+      new User {FullName="Admin", Phone="0934567890", PasswordHash="addis@789", Role="Admin", IsVerified=true},
+      new User {FullName="RestaurantOwner", Phone="0945678901", PasswordHash="addis@012", Role="RestaurantOwner", IsVerified=true}
     };
 }
 

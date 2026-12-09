@@ -1,6 +1,8 @@
 using AddisEats.Api.Models;
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Common;
+using AddisEats.Api.Services.HubNotificationServices;
+using AddisEats.Api.Hubs;
 
 namespace AddisEats.Api.Services.OrderServices;
 
@@ -11,5 +13,7 @@ public interface IOrderService
     Order? GetOrderById (int id);
 
     Result<Order> CreateNewOrder(CreateOrderDto createOrderDto);
+
+    Task<Result<Order>> UpdateOrderStatus(int orderId, string newStatus);
     
 }

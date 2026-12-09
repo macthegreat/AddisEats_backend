@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Logging;
-using AddisEats.Api.Services.NotificationServices;
+using AddisEats.Api.Services.HubNotificationServices;
+using AddisEats.Api.Hubs;
+using AddisEats.Api.Services.OrderServices;
 
 namespace AddisEats.Api.Hubs;
 public class OrderHub : Hub
@@ -10,6 +12,6 @@ public class OrderHub : Hub
         var groupName = $"Order_{OrderId}";
 
         await Groups.AddToGroupAsync(Context.ConnectionId, groupName);
-        
+
     }
 }

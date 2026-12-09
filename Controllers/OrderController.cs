@@ -11,6 +11,7 @@ using AddisEats.Api.DTOs;
 using AddisEats.Api.Common;
 using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
+using AddisEats.Api.Services.OrderServices;
 
 namespace AddisEats.Api.Controllers;
 
@@ -79,5 +80,21 @@ namespace AddisEats.Api.Controllers;
             var order = newOrder.Value;
             return CreatedAtAction(nameof(GetOrderById), new { id = order.Id }, newOrder);
 
+        }
+
+        [HttpPut("{id}/status")]
+        public async Task<IActionResult> UpdateOrder(int id, [FromBody] string newStatus)
+        {
+           var updateResult = await _orderService.UpdateOrderStatus(id, newStatus);
+            if (!updateResult.IsSuccess)
+            {
+                return Problem(
+                    title: updateResult?.error.Message,
+                    statusCode: updateResult?.error.Status,
+                    detail: updateResult?.error.Code
+                );
+            }
+            var updatedOrder = updateResult.Value;
+            return Ok(updatedOrder.ToOrderDto());
         }
     }

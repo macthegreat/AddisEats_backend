@@ -11,7 +11,10 @@ public static class OrderMapper{
             order.Id,
             order.MenuItemId,
             order.CustomerName,
-            order.DeliveryAddress
+            order.DeliveryAddress,
+            order.Status,
+            order.Quantity,
+            order.TotalAmount
 
         );
     }
