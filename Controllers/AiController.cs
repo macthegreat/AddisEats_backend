@@ -1,5 +1,8 @@
-using AddisEatis.Api.Models;
+using AddisEats.Api.Models;
 using Microsoft.AspNetCore.Mvc;
+using AddisEats.Api.Models.AI;
+using AddisEats.Api.Service.AiServices;
+using AddisEats.Api.DTOs.CompliantDTOs;
 
 namespace AddisEats.Api.Controllers;
 
@@ -8,17 +11,15 @@ namespace AddisEats.Api.Controllers;
 
 public class AiController : ControllerBase
 {
-    private readonly IAiServices _aiService;
+    private readonly IAiService _aiService;
 
     public AiController(IAiService aiService, CancellationToken ct)
     {
         _aiService = aiService;
     }
 
-
     [HttpPost("classify")]
-
-    public async Task<ActionResult<Classification>> classify([FromBody] ComplientrequestDto complientrequestDto, CancellationToken ct)
+        public async Task<ActionResult<Classification>> classify([FromBody] ComplentRequestDto complientrequestDto, CancellationToken ct)
     {
         try
         {
@@ -32,6 +33,22 @@ public class AiController : ControllerBase
                 title:"Ai provider does not exist",
                 detail:"the ai service is currently out of service"
             );
+        }
+        catch (HttpRequestException)
+        {
+            return Problem(
+                statusCode:statusCodes.Status504GetWayTimeout,
+                title:"Ai provider does not exist",
+                detail:"the ai service is currently out of service"
+            );
+        }
+        catch (InvalidOperationException)
+        {
+             return Problem(
+                statusCode:statusCodes.Status504GetWayTimeout,
+                title:"Ai provider does not exist",
+                detail:"the ai service is currently out of service"
+            );   
         }
     } 
 }

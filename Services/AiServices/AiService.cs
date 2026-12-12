@@ -1,6 +1,8 @@
 using System.Reflection.Metadata;
 using System.Text.Json;
 using AddisEats.Api.Models.AI;
+using AddisEats.Api.Service.AiServices;
+using Microsoft.Extensions.Configuration;
 
 namespace AddisEats.Api.Services.AiServices;
 
@@ -9,7 +11,7 @@ public class AiService : IAiService
     private readonly HttpClient _httpClient;
     private readonly string _model;
 
-    public AiService(HttpClient httpClient, IConfigration configration)
+    public AiService(HttpClient httpClient, IConfiguration configration)
     {
         _httpClient = httpClient;
         _model = configration["Gemini:Model"];

@@ -128,7 +128,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 builder.Services.AddScoped<IAuthorizationHandler , OrderOwnerHandler>();
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 
-builder.Services.AddHttpClient<IAiService AiService>(client =>
+builder.Services.AddHttpClient<IAiService, AiService>(client =>
 client.BaseAddress = new Uri (""));
 client.TimeOut = TimeSpan.FromSeconds(15);
 client.DefaultRequestHeaders.Add("x-goog-api-key",geminiApiKey);
